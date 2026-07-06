@@ -5,8 +5,11 @@ pluginManagement {
         mavenCentral()
     }
 
+    // Select the locally published Kotlin build under test: -PkotlinVersion=2.4.255-kt80924base for the baseline.
+    val kotlinVersion = settings.providers.gradleProperty("kotlinVersion").getOrElse("2.4.255-kt80924opt")
+
     plugins {
-        kotlin("multiplatform") version "2.4.255-kt80924opt"
+        kotlin("multiplatform") version kotlinVersion
         id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
     }
 }
